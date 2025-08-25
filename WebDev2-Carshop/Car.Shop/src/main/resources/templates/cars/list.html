@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car List</title>
+    <style>
+        body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #000;
+        margin: 0;
+        padding: 20px;
+        color: #e0e0e0;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: #1a1a1a;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+    }
+
+    .header {
+        background-color: #111;
+        color: #fff;
+        padding: 25px;
+        text-align: center;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    .actions {
+        padding: 15px 20px;
+        background: #222;
+        border-bottom: 1px solid #444;
+        text-decoration: none;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+        margin-right: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary {
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+    }
+
+    .btn-primary:hover {
+        background-color: #e0e0e0;
+    }
+
+    .btn-danger {
+        background-color: #ff4d4d;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .btn-danger:hover {
+        background-color: #cc3333;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #888;
+        font-size: 16px;
+    }
+
+    .car-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #1e1e1e;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .car-table th {
+        background-color: #111;
+        color: #fff;
+        padding: 14px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 15px;
+        border-bottom: 1px solid #333;
+    }
+
+    .car-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #333;
+        color: #e0e0e0;
+        font-size: 14px;
+    }
+
+    .car-table tr:hover {
+        background-color: #2a2a2a;
+        transition: background-color 0.2s ease;
+    }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Car Table</h1>
+        </div>
+        
+        <div class="actions">
+            <a href="/cars/add" class="btn btn-primary">Add Car</a>
+            <a href="/cars/clear" class="btn btn-danger" 
+               onclick="return confirm('Delete all cars?')">Clear All</a>
+        </div>
+        
+        <div class="content">
+            <div th:if="${#lists.isEmpty(cars)}" class="empty-state">
+                <h3>No Car</h3>
+                <p>Add now your first car</p>
+                <a href="/cars/add" class="btn btn-primary">New Car</a>
+            </div>
+            
+            <table th:if="${!#lists.isEmpty(cars)}" class="car-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>LICENCES PLATE</th>
+                        <th>MAKE</th>
+                        <th>MODEL</th>
+                        <th>YEAR</th>
+                        <th>COLOR</th>
+                        <th>BODY TYPE</th>
+                        <th>ENGINE TYPE</th>
+                        <th>TRANSMISSION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="car : ${cars}">
+                        <td th:text="${car.carId}">1</td>
+                        <td th:text="${car.licensePlateNumber}">ABC123</td>
+                        <td th:text="${car.make}">Toyota</td>
+                        <td th:text="${car.model}">Corolla</td>
+                        <td th:text="${car.year}">2021</td>
+                        <td th:text="${car.color}">Blue</td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(car.bodyType)}" 
+                                  th:text="${car.bodyType}">Sedan</span>
+                        </td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(car.engineType)}" 
+                                  th:text="${car.engineType}">Gasoline</span>
+                        </td>
+                        <td>
+                            <span th:class="${'badge badge-' + #strings.toLowerCase(car.transmission)}" 
+                                  th:text="${car.transmission}">Automatic</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
